@@ -4,8 +4,8 @@
 
 'use strict';
 
-/* ══════════════════ DATA ══════════════════ */
-const PROJECTS = [
+/* ══════════════════ FALLBACK DATA ══════════════════ */
+const DEFAULT_PROJECTS = [
   {
     title: "NextStep",
     description: "Smart career path platform — An adaptive job recommendation system powered by CV analysis and real-time job market trends.",
@@ -64,7 +64,8 @@ const PROJECTS = [
   }
 ];
 
-const TYPEWRITER_ROLES = [
+let PROJECTS = DEFAULT_PROJECTS;
+let TYPEWRITER_ROLES = [
   "Web Developer",
   "Game Dev Enthusiast",
   "React Native Dev",
@@ -72,9 +73,203 @@ const TYPEWRITER_ROLES = [
   "Content Creator",
 ];
 
+/* ══════════════════ DATA LOADER ══════════════════ */
+async function fetchJSON(url) {
+  const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadSiteData() {
+  const [profileRes, skillsRes, projectsRes] = await Promise.allSettled([
+    fetchJSON('data/profile.json'),
+    fetchJSON('data/skills.json'),
+    fetchJSON('data/projects.json')
+  ]);
+
+  if (profileRes.status === 'fulfilled' && profileRes.value) {
+    applyProfile(profileRes.value);
+  }
+  if (skillsRes.status === 'fulfilled' && skillsRes.value) {
+    renderSkills(skillsRes.value);
+  }
+  if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value)) {
+    PROJECTS = projectsRes.value;
+  }
+}
+
+function applyProfile(profile) {
+  if (Array.isArray(profile.typewriterRoles) && profile.typewriterRoles.length > 0) {
+    TYPEWRITER_ROLES = profile.typewriterRoles;
+  }
+
+  const statusTextEl = document.querySelector('.avatar-status span:last-child');
+  if (statusTextEl && profile.statusText) statusTextEl.textContent = profile.statusText;
+
+  const locationEl = document.querySelector('.hero-badge span');
+  if (locationEl && profile.location) locationEl.textContent = profile.location;
+
+  const heroNameEl = document.querySelector('.hero-name');
+  if (heroNameEl && (profile.nameFirst || profile.nameLast)) {
+    heroNameEl.innerHTML = `
+      <span class="name-line">${escapeHTML(profile.nameFirst || '')}</span>
+      <span class="name-line accent-text">${escapeHTML(profile.nameLast || '')}</span>
+    `;
+  }
+
+  const handleEl = document.querySelector('.hero-handle');
+  if (handleEl && profile.handle) handleEl.textContent = profile.handle;
+
+  const bioEl = document.querySelector('.hero-bio');
+  if (bioEl && profile.heroBio) bioEl.innerHTML = profile.heroBio;
+
+  if (Array.isArray(profile.stats)) {
+    const statsWrap = document.querySelector('.hero-stats');
+    if (statsWrap) {
+      statsWrap.innerHTML = profile.stats.map((s, idx) => `
+        ${idx > 0 ? '<div class="stat-divider"></div>' : ''}
+        <div class="stat-item" id="${escapeHTML(s.id || 'stat-' + idx)}">
+          <span class="stat-num" data-count="${Number(s.count) || 0}">0</span>
+          <span class="stat-label">${escapeHTML(s.label || '')}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  if (profile.about) {
+    const infoRows = document.querySelectorAll('.photo-info-card .info-row span');
+    if (infoRows.length >= 3) {
+      if (profile.about.university) infoRows[0].textContent = profile.about.university;
+      if (profile.about.period)     infoRows[1].textContent = profile.about.period;
+      if (profile.about.roleLabel)  infoRows[2].textContent = profile.about.roleLabel;
+    }
+
+    const aboutContent = document.querySelector('.about-content');
+    if (aboutContent && Array.isArray(profile.about.paragraphs)) {
+      aboutContent.querySelectorAll('.about-p').forEach(p => p.remove());
+      const chipsWrap = aboutContent.querySelector('.about-chips');
+      profile.about.paragraphs.forEach(html => {
+        const p = document.createElement('p');
+        p.className = 'about-p';
+        p.innerHTML = html;
+        aboutContent.insertBefore(p, chipsWrap);
+      });
+    }
+
+    const chipsWrap = document.querySelector('.about-chips');
+    if (chipsWrap && Array.isArray(profile.about.chips)) {
+      chipsWrap.innerHTML = profile.about.chips.map(c =>
+        `<span class="chip"><i class="${escapeHTML(c.icon)}"></i> ${escapeHTML(c.label)}</span>`
+      ).join('');
+    }
+  }
+
+  if (profile.socials) {
+    const s = profile.socials;
+    const setHref = (id, href) => {
+      const el = document.getElementById(id);
+      if (el && href) el.href = href;
+    };
+    setHref('nav-github', s.github);
+    setHref('btn-github-hero', s.github);
+    setHref('social-github', s.github);
+    setHref('footer-github', s.github);
+    setHref('btn-linkedin', s.linkedin);
+    setHref('social-linkedin', s.linkedin);
+    setHref('footer-linkedin', s.linkedin);
+    setHref('social-instagram', s.instagram);
+    setHref('footer-instagram', s.instagram);
+
+    if (s.email) {
+      setHref('btn-email-about', `mailto:${s.email}`);
+      setHref('social-email', `mailto:${s.email}`);
+    }
+
+    const updateSocialHandle = (id, handle) => {
+      const el = document.querySelector(`#${id} .social-handle`);
+      if (el && handle) el.textContent = handle;
+    };
+    updateSocialHandle('social-github', s.githubHandle);
+    updateSocialHandle('social-linkedin', s.linkedinHandle);
+    updateSocialHandle('social-instagram', s.instagramHandle);
+    updateSocialHandle('social-email', s.email);
+  }
+
+  const footerCopy = document.querySelector('.footer-copy');
+  if (footerCopy && (profile.footerYear || profile.nameFirst)) {
+    const fullName = `${profile.nameFirst || 'Yohanes Adi'} ${profile.nameLast || 'Prasetya'}`.trim();
+    const year = profile.footerYear || '2025';
+    footerCopy.innerHTML = `&copy; ${escapeHTML(year)} ${escapeHTML(fullName)}. Crafted with <span class="heart">&#9825;</span> and lots of &#9749;`;
+  }
+}
+
+function renderSkills(skills) {
+  const grid = document.querySelector('.skills-grid');
+  if (!grid) return;
+
+  const groupsHTML = (skills.groups || []).map(group => `
+    <div class="skill-group reveal">
+      <div class="skill-group-header">
+        <i class="${escapeHTML(group.icon || 'fa-solid fa-code')}"></i>
+        <span>${escapeHTML(group.title || '')}</span>
+      </div>
+      <div class="skill-items">
+        ${(group.items || []).map(item => `
+          <div class="skill-item">
+            <div class="skill-icon-wrap" style="--c:${escapeHTML(item.color || '#4f9cf9')}">
+              <i class="${escapeHTML(item.icon || 'fa-solid fa-code')}"></i>
+            </div>
+            <div class="skill-info">
+              <div class="skill-name-row">
+                <span class="skill-name">${escapeHTML(item.name || '')}</span>
+                <span class="skill-pct">${Number(item.pct) || 0}%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" style="--w:${Number(item.pct) || 0}%; --c:${escapeHTML(item.color || '#4f9cf9')}"></div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  const ge = skills.gameEngines;
+  const geHTML = ge ? `
+    <div class="skill-group skill-group-wide reveal">
+      <div class="skill-group-header">
+        <i class="fa-solid fa-gamepad"></i>
+        <span>${escapeHTML(ge.title || 'Game Engines')}</span>
+        ${ge.note ? `<span class="note-text note-badge">${escapeHTML(ge.note)}</span>` : ''}
+      </div>
+      <div class="skill-items skill-items-row">
+        ${(ge.items || []).map(item => `
+          <div class="engine-card">
+            <div class="engine-icon">${escapeHTML(item.icon || '🎮')}</div>
+            <span>${escapeHTML(item.name || '')}</span>
+            <div class="engine-badge">${escapeHTML(item.badge || '')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  grid.innerHTML = groupsHTML + geHTML;
+}
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 /* ══════════════════ LOADER ══════════════════ */
 window.addEventListener('load', () => {
-  setTimeout(() => {
+  const dataPromise = loadSiteData();
+  setTimeout(async () => {
+    await dataPromise.catch(() => {});
     document.getElementById('loader').classList.add('done');
     initAll();
   }, 1900);
@@ -150,7 +345,7 @@ function initParticles() {
 function initCursorGlow() {
   if (!window.matchMedia('(pointer: fine)').matches) return;
   const glow = document.getElementById('cursor-glow');
-  let tx = 0, ty = 0, cx = 0, cy = 0;
+  let tx = 0, ty = 0;
 
   document.addEventListener('mousemove', e => {
     tx = e.clientX; ty = e.clientY;
@@ -214,7 +409,7 @@ function initTypewriter() {
   let ri = 0, ci = 0, deleting = false;
 
   function tick() {
-    const role = TYPEWRITER_ROLES[ri];
+    const role = TYPEWRITER_ROLES[ri] || '';
     if (!deleting) {
       el.textContent = role.slice(0, ++ci);
       if (ci === role.length) { deleting = true; setTimeout(tick, 1600); return; }
@@ -262,22 +457,24 @@ function initScrollHint() {
 /* ══════════════════ PROJECTS ══════════════════ */
 function renderProjects() {
   const grid = document.getElementById('projects-grid');
+  grid.innerHTML = '';
   PROJECTS.forEach((proj, i) => {
     const card = document.createElement('div');
     card.className = 'project-card';
     card.style.transitionDelay = (i % 3) * 0.08 + 's';
+    const numStr = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
     card.innerHTML = `
       <div class="project-card-top">
-        <div class="project-num">0${i + 1}</div>
-        <div class="project-status-badge" style="--badge-color:${proj.statusColor}">
-          <i class="${proj.statusIcon}"></i>
-          <span>${proj.status}</span>
+        <div class="project-num">${numStr}</div>
+        <div class="project-status-badge" style="--badge-color:${escapeHTML(proj.statusColor || '#22c55e')}">
+          <i class="${escapeHTML(proj.statusIcon || 'fa-solid fa-circle-check')}"></i>
+          <span>${escapeHTML(proj.status || '')}</span>
         </div>
       </div>
-      <div class="project-title">${proj.title}</div>
-      <div class="project-desc">${proj.description}</div>
+      <div class="project-title">${escapeHTML(proj.title || '')}</div>
+      <div class="project-desc">${escapeHTML(proj.description || '')}</div>
       <div class="project-tags">
-        ${proj.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+        ${(proj.tags || []).map(t => `<span class="project-tag">${escapeHTML(t)}</span>`).join('')}
       </div>
     `;
     grid.appendChild(card);

@@ -1,0 +1,47 @@
+{
+  "nameFirst": "Yohanes Adi",
+  "nameLast": "Prasetya",
+  "handle": "@Feuriee",
+  "location": "Bengkulu, Indonesia",
+  "statusText": "Available to work",
+  "typewriterRoles": [
+    "Web Developer",
+    "Game Dev Enthusiast",
+    "React Native Dev",
+    "UI/UX Explorer",
+    "Content Creator"
+  ],
+  "heroBio": "IT undergraduate at <strong>Universitas Bengkulu</strong> passionate about crafting beautiful digital experiences from web apps to games and beyond.",
+  "stats": [
+    { "id": "stat-repos", "count": 21, "label": "Repositories" },
+    { "id": "stat-skills", "count": 6, "label": "Technologies" },
+    { "id": "stat-years", "count": 3, "label": "Years Coding" }
+  ],
+  "about": {
+    "university": "Universitas Bengkulu",
+    "period": "Active Student · 2023–Present",
+    "roleLabel": "Full-Stack Enthusiast",
+    "paragraphs": [
+      "Halo! Saya <strong>Yohanes Adi Prasetya</strong>, akrab dipanggil <em>Feurie</em> seorang mahasiswa IT yang bersemangat tentang teknologi dan seni digital. Saya percaya bahwa code yang bagus itu bukan cuma soal fungsionalitas, tapi juga soal estetika dan pengalaman pengguna.",
+      "Saat ini saya mendalami <strong>Web Development</strong> (frontend &amp; backend), <strong>Mobile App Development</strong> dengan React Native, serta <strong>Game Development</strong> menggunakan Roblox Studio, Unity, dan Unreal Engine.",
+      "Di luar coding, saya seorang gamer RPG &amp; FPS, dan juga suka bereksperimen dengan desain UI/UX untuk menciptakan antarmuka yang tidak hanya fungsional &mdash; tapi juga <em>memukau</em>."
+    ],
+    "chips": [
+      { "icon": "fa-solid fa-gamepad", "label": "RPG Gamer" },
+      { "icon": "fa-solid fa-palette", "label": "UI/UX Design" },
+      { "icon": "fa-solid fa-mobile-screen", "label": "Mobile Dev" },
+      { "icon": "fa-brands fa-github", "label": "Open Source" },
+      { "icon": "fa-solid fa-film", "label": "Content Creator" }
+    ]
+  },
+  "socials": {
+    "github": "https://github.com/Feuriee",
+    "githubHandle": "@Feuriee",
+    "linkedin": "https://linkedin.com/in/yhanes-adp",
+    "linkedinHandle": "yhanes-adp",
+    "instagram": "https://www.instagram.com/yhanes_adp/",
+    "instagramHandle": "@yhanes_adp",
+    "email": "desi.gc123@gmail.com"
+  },
+  "footerYear": "2025"
+}

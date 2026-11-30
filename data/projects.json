@@ -1,0 +1,58 @@
+[
+  {
+    "title": "NextStep",
+    "description": "Smart career path platform — An adaptive job recommendation system powered by CV analysis and real-time job market trends.",
+    "status": "Live",
+    "statusIcon": "fa-solid fa-circle-check",
+    "statusColor": "#22c55e",
+    "tags": ["React", "AI/ML", "Vercel"]
+  },
+  {
+    "title": "TrainKu App",
+    "description": "Ticket booking app for Indonesian trains built with React Native. Supports multi-user roles with dedicated passenger & admin interfaces.",
+    "status": "Mobile",
+    "statusIcon": "fa-solid fa-mobile-screen",
+    "statusColor": "#f59e0b",
+    "tags": ["React Native", "Expo", "Mobile"]
+  },
+  {
+    "title": "FindYourAnime",
+    "description": "An anime discovery & search app built with React Native. Browse, search, and explore thousands of titles with a clean interface.",
+    "status": "Mobile",
+    "statusIcon": "fa-solid fa-mobile-screen",
+    "statusColor": "#f59e0b",
+    "tags": ["React Native", "API", "Expo"]
+  },
+  {
+    "title": "TikTakToe Game",
+    "description": "Classic Tic-Tac-Toe game built in Java with a clean GUI, designed to demonstrate core OOP and game logic concepts.",
+    "status": "GitHub",
+    "statusIcon": "fa-brands fa-github",
+    "statusColor": "#a78bfa",
+    "tags": ["Java", "OOP", "GitHub"]
+  },
+  {
+    "title": "Web Pemrograman — Vol. 1",
+    "description": "First web programming assignment: building a clean, semantic web page from scratch using HTML & CSS fundamentals.",
+    "status": "Live",
+    "statusIcon": "fa-solid fa-circle-check",
+    "statusColor": "#22c55e",
+    "tags": ["HTML", "CSS", "Responsive"]
+  },
+  {
+    "title": "Web Pemrograman — Vol. 2",
+    "description": "Responsive multi-section webpage built as a web programming practical assignment, featuring JavaScript interactivity.",
+    "status": "Live",
+    "statusIcon": "fa-solid fa-circle-check",
+    "statusColor": "#22c55e",
+    "tags": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "title": "To-Do List App",
+    "description": "Feature-rich task management web app with add, complete, and delete functionality — built as a web programming practical.",
+    "status": "Live",
+    "statusIcon": "fa-solid fa-circle-check",
+    "statusColor": "#22c55e",
+    "tags": ["HTML", "CSS", "JavaScript"]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "title": "Web Development",
+      "icon": "fa-solid fa-globe",
+      "items": [
+        { "name": "HTML5", "pct": 90, "color": "#e34c26", "icon": "fa-brands fa-html5" },
+        { "name": "CSS3", "pct": 85, "color": "#2965f1", "icon": "fa-brands fa-css3-alt" },
+        { "name": "JavaScript", "pct": 80, "color": "#f7df1e", "icon": "fa-brands fa-js" },
+        { "name": "PHP & MySQL", "pct": 70, "color": "#777bb4", "icon": "fa-brands fa-php" }
+      ]
+    },
+    {
+      "title": "Frameworks & Tools",
+      "icon": "fa-solid fa-layer-group",
+      "items": [
+        { "name": "React / React Native", "pct": 75, "color": "#61dafb", "icon": "fa-brands fa-react" },
+        { "name": "Python", "pct": 65, "color": "#3776ab", "icon": "fa-brands fa-python" },
+        { "name": "Java", "pct": 60, "color": "#f89820", "icon": "fa-brands fa-java" },
+        { "name": "Git & GitHub", "pct": 80, "color": "#f05032", "icon": "fa-brands fa-git-alt" }
+      ]
+    }
+  ],
+  "gameEngines": {
+    "title": "Game Engines",
+    "note": "Dalam tahap pembelajaran",
+    "items": [
+      { "name": "Roblox Studio", "icon": "🎮", "badge": "Lua" },
+      { "name": "Unity", "icon": "⚙️", "badge": "C#" },
+      { "name": "Unreal Engine", "icon": "🎯", "badge": "Blueprints" }
+    ]
+  }
+}

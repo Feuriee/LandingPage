@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel · Feurie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-glow"></div>
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-bracket">&lt;</span>Feurie<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+      <h1>Welcome Back</h1>
+      <p class="login-sub">Masukkan password admin untuk mengelola konten <code>yhanes-adp.my.id</code></p>
+
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="login-password">Admin Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="login-password" placeholder="Masukkan password..." required autofocus />
+            <button type="button" id="toggle-login-pw" class="icon-btn" aria-label="Show password">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="error-msg" style="display:none;"></p>
+        <button type="submit" class="btn btn-primary btn-full" id="btn-login">
+          <i class="fa-solid fa-lock-open"></i> Masuk ke Dashboard
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="../"><i class="fa-solid fa-arrow-left"></i> Kembali ke Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ADMIN DASHBOARD ========== -->
+  <div id="dashboard" class="dashboard" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../" class="sidebar-logo">
+          <span class="logo-bracket">&lt;</span>Feurie<span class="logo-slash">/</span><span class="logo-bracket">&gt;</span>
+        </a>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="profile">
+          <i class="fa-solid fa-user-pen"></i>
+          <span>Profile &amp; About</span>
+          <span class="dirty-dot" id="dot-profile"></span>
+        </button>
+        <button class="nav-item" data-tab="skills">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Skills &amp; Engines</span>
+          <span class="dirty-dot" id="dot-skills"></span>
+        </button>
+        <button class="nav-item" data-tab="projects">
+          <i class="fa-solid fa-star"></i>
+          <span>Landing Projects</span>
+          <span class="dirty-dot" id="dot-projects"></span>
+        </button>
+        <button class="nav-item" data-tab="projectsDemo">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Project Demo</span>
+          <span class="dirty-dot" id="dot-projectsDemo"></span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>GitHub &amp; Security</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../" target="_blank" class="sidebar-link">
+          <i class="fa-solid fa-globe"></i> Lihat Halaman Utama
+        </a>
+        <a href="../projectDemo/" target="_blank" class="sidebar-link">
+          <i class="fa-solid fa-rocket"></i> Lihat Project Demo
+        </a>
+        <button id="btn-logout" class="sidebar-link logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h2 id="tab-title">Profile &amp; About</h2>
+        </div>
+        <div class="topbar-actions">
+          <span id="github-status-pill" class="status-pill disconnected">
+            <i class="fa-brands fa-github"></i> <span>Token belum diatur</span>
+          </span>
+          <button id="btn-preview-json" class="btn btn-ghost btn-sm">
+            <i class="fa-solid fa-code"></i> Preview JSON
+          </button>
+          <button id="btn-save-current" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Deploy
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- TAB: PROFILE -->
+        <section id="tab-profile" class="tab-panel active"></section>
+
+        <!-- TAB: SKILLS -->
+        <section id="tab-skills" class="tab-panel"></section>
+
+        <!-- TAB: LANDING PROJECTS -->
+        <section id="tab-projects" class="tab-panel"></section>
+
+        <!-- TAB: PROJECT DEMO -->
+        <section id="tab-projectsDemo" class="tab-panel"></section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="tab-panel"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== JSON PREVIEW MODAL ========== -->
+  <div id="json-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="json-modal-title">Preview JSON</h3>
+        <button id="close-json-modal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <pre id="json-modal-content" class="json-pre"></pre>
+      <div class="modal-footer">
+        <button id="btn-download-json" class="btn btn-ghost btn-sm">
+          <i class="fa-solid fa-download"></i> Download JSON
+        </button>
+        <button id="btn-copy-json" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-copy"></i> Copy JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -46,7 +46,7 @@ function animateCount(el, target, dur = 1000) {
 
 /* ── Render cards ───────────────────────────────────────── */
 function getFilteredProjects() {
-  return projects.filter(p => {
+  return demoProjects.filter(p => {
     const matchCat = activeFilter === 'all' || p.category === activeFilter;
     const q = searchQuery.toLowerCase();
     const matchSearch = !q
@@ -264,9 +264,20 @@ if (window.matchMedia('(pointer: fine)').matches) {
 }
 
 /* ── Init ────────────────────────────────────────────────── */
-function init() {
+let demoProjects = typeof projects !== 'undefined' ? projects : [];
+
+async function init() {
+  try {
+    const res = await fetch(`../data/projectsDemo.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) demoProjects = data;
+    }
+  } catch (_) {
+    // Fallback to projects.js if fetch fails
+  }
   renderCards();
-  animateCount(statTotal, projects.length, 1400);
+  animateCount(statTotal, demoProjects.length, 1400);
 }
 
 init();
