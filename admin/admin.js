@@ -7,7 +7,7 @@
 /* ── Auth Config ─────────────────────────────────────────── */
 // SHA-256 hash of admin password (default: "feurie2025")
 // Ubah di tab "GitHub & Security" setelah login!
-const ADMIN_PASSWORD_HASH = 'ffa652fb41a4d059bf6ff47d180134711850d1d95b9d56e2b7a7862892b42ec5';
+const ADMIN_PASSWORD_HASH = 'df505cb5d31e152d52a73f8b49fc1246b11ac800138527b2f4cc98b4cfd1ef6d';
 const SESSION_KEY         = 'feurie_admin_session';
 const GH_CONFIG_KEY       = 'feurie_gh_config';
 const GH_TOKEN_ENC_KEY    = 'feurie_gh_token_enc';
