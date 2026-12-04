@@ -1,11 +1,27 @@
 [
   {
+    "title": "Undangan Natal PKUK Lonsum",
+    "description": "Undangan perayaan Natal digital untuk Persekutuan Kasih Umat Kristen (PKUK) di Gunung Bais Estate, milik PT. PP. London Sumatra Indonesia Tbk. Website ini dirancang sebagai undangan interaktif dan mobile-first dengan navigasi halaman demi halaman, hitungan mundur, galeri foto, konfirmasi kehadiran (RSVP), dan pemutar musik latar Natal.",
+    "status": "Live",
+    "statusIcon": "fa-solid fa-mobile-screen",
+    "statusColor": "#f59e0b",
+    "tags": [
+      "Web",
+      "React",
+      "Vite"
+    ]
+  },
+  {
     "title": "NextStep",
     "description": "Smart career path platform — An adaptive job recommendation system powered by CV analysis and real-time job market trends.",
     "status": "Live",
     "statusIcon": "fa-solid fa-circle-check",
     "statusColor": "#22c55e",
-    "tags": ["React", "AI/ML", "Vercel"]
+    "tags": [
+      "React",
+      "AI/ML",
+      "Vercel"
+    ]
   },
   {
     "title": "TrainKu App",
@@ -13,7 +29,11 @@
     "status": "Mobile",
     "statusIcon": "fa-solid fa-mobile-screen",
     "statusColor": "#f59e0b",
-    "tags": ["React Native", "Expo", "Mobile"]
+    "tags": [
+      "React Native",
+      "Expo",
+      "Mobile"
+    ]
   },
   {
     "title": "FindYourAnime",
@@ -21,7 +41,11 @@
     "status": "Mobile",
     "statusIcon": "fa-solid fa-mobile-screen",
     "statusColor": "#f59e0b",
-    "tags": ["React Native", "API", "Expo"]
+    "tags": [
+      "React Native",
+      "API",
+      "Expo"
+    ]
   },
   {
     "title": "TikTakToe Game",
@@ -29,7 +53,11 @@
     "status": "GitHub",
     "statusIcon": "fa-brands fa-github",
     "statusColor": "#a78bfa",
-    "tags": ["Java", "OOP", "GitHub"]
+    "tags": [
+      "Java",
+      "OOP",
+      "GitHub"
+    ]
   },
   {
     "title": "Web Pemrograman — Vol. 1",
@@ -37,7 +65,11 @@
     "status": "Live",
     "statusIcon": "fa-solid fa-circle-check",
     "statusColor": "#22c55e",
-    "tags": ["HTML", "CSS", "Responsive"]
+    "tags": [
+      "HTML",
+      "CSS",
+      "Responsive"
+    ]
   },
   {
     "title": "Web Pemrograman — Vol. 2",
@@ -45,7 +77,11 @@
     "status": "Live",
     "statusIcon": "fa-solid fa-circle-check",
     "statusColor": "#22c55e",
-    "tags": ["HTML", "CSS", "JavaScript"]
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
   },
   {
     "title": "To-Do List App",
@@ -53,6 +89,10 @@
     "status": "Live",
     "statusIcon": "fa-solid fa-circle-check",
     "statusColor": "#22c55e",
-    "tags": ["HTML", "CSS", "JavaScript"]
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
   }
 ]
