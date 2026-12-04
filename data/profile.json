@@ -13,9 +13,21 @@
   ],
   "heroBio": "IT undergraduate at <strong>Universitas Bengkulu</strong> passionate about crafting beautiful digital experiences from web apps to games and beyond.",
   "stats": [
-    { "id": "stat-repos", "count": 21, "label": "Repositories" },
-    { "id": "stat-skills", "count": 6, "label": "Technologies" },
-    { "id": "stat-years", "count": 3, "label": "Years Coding" }
+    {
+      "id": "stat-repos",
+      "count": 29,
+      "label": "Repositories"
+    },
+    {
+      "id": "stat-skills",
+      "count": 6,
+      "label": "Technologies"
+    },
+    {
+      "id": "stat-years",
+      "count": 3,
+      "label": "Years Coding"
+    }
   ],
   "about": {
     "university": "Universitas Bengkulu",
@@ -27,11 +39,26 @@
       "Di luar coding, saya seorang gamer RPG &amp; FPS, dan juga suka bereksperimen dengan desain UI/UX untuk menciptakan antarmuka yang tidak hanya fungsional &mdash; tapi juga <em>memukau</em>."
     ],
     "chips": [
-      { "icon": "fa-solid fa-gamepad", "label": "RPG Gamer" },
-      { "icon": "fa-solid fa-palette", "label": "UI/UX Design" },
-      { "icon": "fa-solid fa-mobile-screen", "label": "Mobile Dev" },
-      { "icon": "fa-brands fa-github", "label": "Open Source" },
-      { "icon": "fa-solid fa-film", "label": "Content Creator" }
+      {
+        "icon": "fa-solid fa-gamepad",
+        "label": "RPG Gamer"
+      },
+      {
+        "icon": "fa-solid fa-palette",
+        "label": "UI/UX Design"
+      },
+      {
+        "icon": "fa-solid fa-mobile-screen",
+        "label": "Mobile Dev"
+      },
+      {
+        "icon": "fa-brands fa-github",
+        "label": "Open Source"
+      },
+      {
+        "icon": "fa-solid fa-film",
+        "label": "Content Creator"
+      }
     ]
   },
   "socials": {
