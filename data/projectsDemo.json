@@ -1,14 +1,44 @@
 [
   {
+    "id": 8,
+    "title": "Undangan Natal PKUK Lonsum",
+    "category": "web",
+    "icon": "fa-solid fa-react",
+    "iconColor": "#4f9cf9",
+    "tags": [
+      "Web",
+      "React",
+      "Vite"
+    ],
+    "description": "Undangan perayaan Natal digital untuk Persekutuan Kasih Umat Kristen (PKUK) di Gunung Bais Estate, milik PT. PP. London Sumatra Indonesia Tbk. Website ini dirancang sebagai undangan interaktif dan mobile-first dengan navigasi halaman demi halaman, hitungan mundur, galeri foto, konfirmasi kehadiran (RSVP), dan pemutar musik latar Natal.",
+    "detail": "Aplikasi web undangan Natal digital interaktif dan mobile-first untuk PKUK Gunung Bais Estate (PT. PP. London Sumatra Indonesia Tbk) dengan fitur RSVP, hitungan mundur, galeri foto, peta lokasi, dan musik latar, dibangun menggunakan React, Tailwind CSS, dan Supabase.",
+    "tech": [
+      "React",
+      "Vite"
+    ],
+    "link": "https://undangannatalpkuklonsum.yhanes-adp.my.id/",
+    "github": "https://github.com/Feuriee/UndanganNatalPKUKLonsum",
+    "year": "2026"
+  },
+  {
     "id": 1,
     "title": "NextStep",
     "category": "web",
     "icon": "fa-solid fa-briefcase",
     "iconColor": "#4f9cf9",
-    "tags": ["React", "AI", "Career"],
+    "tags": [
+      "React",
+      "AI",
+      "Career"
+    ],
     "description": "The smart path to your future career.",
     "detail": "Platform rekomendasi karir adaptif yang didukung analisis CV dan tren pasar kerja menggunakan kecerdasan buatan. NextStep membantu pengguna menemukan jalur karir terbaik berdasarkan skill dan pengalaman mereka.",
-    "tech": ["React", "Node.js", "AI/ML", "REST API"],
+    "tech": [
+      "React",
+      "Node.js",
+      "AI/ML",
+      "REST API"
+    ],
     "link": "https://fnl-fe-nextstep-34zn.vercel.app/",
     "github": null,
     "year": "2024"
@@ -19,10 +49,16 @@
     "category": "web",
     "icon": "fa-brands fa-html5",
     "iconColor": "#e34c26",
-    "tags": ["HTML", "CSS"],
+    "tags": [
+      "HTML",
+      "CSS"
+    ],
     "description": "Halaman web sederhana menggunakan HTML dan CSS.",
     "detail": "Tugas pertama mata kuliah Pemrograman Web yang berisi tentang pembuatan halaman web sederhana menggunakan HTML dan CSS. Fokus pada struktur semantik dan styling dasar.",
-    "tech": ["HTML5", "CSS3"],
+    "tech": [
+      "HTML5",
+      "CSS3"
+    ],
     "link": "https://feuriee.github.io/Tugas-1-Praktikum-Pemrograman-Web-/",
     "github": "https://github.com/Feuriee/Tugas-1-Praktikum-Pemrograman-Web-",
     "year": "2024"
@@ -33,10 +69,18 @@
     "category": "web",
     "icon": "fa-brands fa-js",
     "iconColor": "#f7df1e",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "description": "Halaman web responsif menggunakan HTML, CSS, dan JavaScript.",
     "detail": "Tugas kedua mata kuliah Pemrograman Web yang memperkenalkan konsep desain responsif dan interaktivitas menggunakan JavaScript. Termasuk layouting, media queries, dan manipulasi DOM.",
-    "tech": ["HTML5", "CSS3", "JavaScript"],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
     "link": "https://feuriee.github.io/Tugas-2-Praktikum-Pemrograman-Web/",
     "github": "https://github.com/Feuriee/Tugas-2-Praktikum-Pemrograman-Web",
     "year": "2024"
@@ -47,10 +91,19 @@
     "category": "web",
     "icon": "fa-solid fa-list-check",
     "iconColor": "#22c55e",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "description": "Aplikasi To Do List menggunakan HTML, CSS, dan JavaScript.",
     "detail": "Tugas ketiga mata kuliah Pemrograman Web berupa aplikasi To Do List interaktif. Fitur meliputi tambah, hapus, dan tandai selesai tugas, dengan penyimpanan data menggunakan localStorage.",
-    "tech": ["HTML5", "CSS3", "JavaScript", "localStorage"],
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "localStorage"
+    ],
     "link": "https://feuriee.github.io/Tugas-3-Praktikum-Pemrograman-Web/",
     "github": "https://github.com/Feuriee/Tugas-3-Praktikum-Pemrograman-Web",
     "year": "2024"
@@ -61,10 +114,18 @@
     "category": "mobile",
     "icon": "fa-solid fa-train",
     "iconColor": "#f59e0b",
-    "tags": ["React Native", "Mobile", "Expo"],
+    "tags": [
+      "React Native",
+      "Mobile",
+      "Expo"
+    ],
     "description": "Aplikasi booking tiket kereta berbasis React Native.",
     "detail": "Aplikasi mobile untuk pemesanan tiket kereta api yang dibangun menggunakan React Native dan Expo. Fitur meliputi pencarian rute, pemesanan tiket, dan manajemen profil pengguna.\n\n🔑 Demo login:\n• Admin: email: admin | password: TrainKu\n• User: email: user | password: user123",
-    "tech": ["React Native", "Expo", "REST API"],
+    "tech": [
+      "React Native",
+      "Expo",
+      "REST API"
+    ],
     "link": "https://trainku--b3nua4mqav.expo.app/",
     "github": null,
     "year": "2024"
@@ -75,10 +136,18 @@
     "category": "mobile",
     "icon": "fa-solid fa-tv",
     "iconColor": "#ec4899",
-    "tags": ["React Native", "Mobile", "API"],
+    "tags": [
+      "React Native",
+      "Mobile",
+      "API"
+    ],
     "description": "Aplikasi pencarian anime berbasis React Native.",
     "detail": "Aplikasi mobile untuk mencari dan menemukan informasi anime menggunakan React Native dan Expo. Terhubung ke API anime untuk mendapatkan data real-time termasuk rating, sinopsis, dan episode.",
-    "tech": ["React Native", "Expo", "Anime API"],
+    "tech": [
+      "React Native",
+      "Expo",
+      "Anime API"
+    ],
     "link": "https://findyouranime--i87punoi21.expo.app/",
     "github": null,
     "year": "2024"
@@ -89,10 +158,17 @@
     "category": "game",
     "icon": "fa-solid fa-gamepad",
     "iconColor": "#a78bfa",
-    "tags": ["Java", "Game", "Desktop"],
+    "tags": [
+      "Java",
+      "Game",
+      "Desktop"
+    ],
     "description": "Permainan TikTakToe sederhana menggunakan Java.",
     "detail": "Game Tic-Tac-Toe klasik yang diimplementasikan menggunakan bahasa pemrograman Java dengan antarmuka grafis. Mendukung mode dua pemain dan dilengkapi dengan logika pengecekan pemenang secara otomatis.",
-    "tech": ["Java", "Swing/AWT"],
+    "tech": [
+      "Java",
+      "Swing/AWT"
+    ],
     "link": "https://github.com/Feuriee/TikTakToe",
     "github": "https://github.com/Feuriee/TikTakToe",
     "year": "2024"
